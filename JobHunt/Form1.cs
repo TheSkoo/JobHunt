@@ -53,6 +53,7 @@ namespace JobHunt
                 dgvEvents.Columns[0].Visible = false;
                 dgvEvents.Columns[1].Visible = false;
                 dgvEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+                rtbContact.Text = contacts.Where(c => c.PkId == currentContactId).First().Name;
             }
         }
 

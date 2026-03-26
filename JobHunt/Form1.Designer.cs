@@ -36,6 +36,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.dgvEvents = new System.Windows.Forms.DataGridView();
             this.btnAddEvent = new System.Windows.Forms.Button();
+            this.rtbContact = new System.Windows.Forms.RichTextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvContacts)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEvents)).BeginInit();
             this.SuspendLayout();
@@ -95,7 +96,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(12, 554);
+            this.label2.Location = new System.Drawing.Point(12, 613);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(40, 13);
             this.label2.TabIndex = 5;
@@ -109,7 +110,7 @@
             this.dgvEvents.AllowUserToResizeColumns = false;
             this.dgvEvents.AllowUserToResizeRows = false;
             this.dgvEvents.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvEvents.Location = new System.Drawing.Point(12, 570);
+            this.dgvEvents.Location = new System.Drawing.Point(12, 629);
             this.dgvEvents.Name = "dgvEvents";
             this.dgvEvents.ReadOnly = true;
             this.dgvEvents.Size = new System.Drawing.Size(860, 168);
@@ -125,11 +126,20 @@
             this.btnAddEvent.UseVisualStyleBackColor = true;
             this.btnAddEvent.Click += new System.EventHandler(this.btnAddEvent_Click);
             // 
+            // rtbContact
+            // 
+            this.rtbContact.Location = new System.Drawing.Point(12, 562);
+            this.rtbContact.Name = "rtbContact";
+            this.rtbContact.Size = new System.Drawing.Size(1238, 48);
+            this.rtbContact.TabIndex = 8;
+            this.rtbContact.Text = "";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1280, 761);
+            this.ClientSize = new System.Drawing.Size(1280, 809);
+            this.Controls.Add(this.rtbContact);
             this.Controls.Add(this.btnAddEvent);
             this.Controls.Add(this.dgvEvents);
             this.Controls.Add(this.label2);
@@ -158,6 +168,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.DataGridView dgvEvents;
         private System.Windows.Forms.Button btnAddEvent;
+        private System.Windows.Forms.RichTextBox rtbContact;
     }
 }
 
