@@ -37,6 +37,7 @@
             this.dgvEvents = new System.Windows.Forms.DataGridView();
             this.btnAddEvent = new System.Windows.Forms.Button();
             this.rtbContact = new System.Windows.Forms.RichTextBox();
+            this.button1 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvContacts)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEvents)).BeginInit();
             this.SuspendLayout();
@@ -61,9 +62,9 @@
             this.dgvContacts.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dgvContacts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvContacts.Location = new System.Drawing.Point(12, 56);
-            this.dgvContacts.MultiSelect = false;
             this.dgvContacts.Name = "dgvContacts";
             this.dgvContacts.ReadOnly = true;
+            this.dgvContacts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvContacts.Size = new System.Drawing.Size(1238, 485);
             this.dgvContacts.TabIndex = 1;
             this.dgvContacts.RowEnter += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvContatcs_RowEnter);
@@ -92,6 +93,7 @@
             this.btnSearch.TabIndex = 4;
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = true;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
             // 
             // label2
             // 
@@ -134,11 +136,22 @@
             this.rtbContact.TabIndex = 8;
             this.rtbContact.Text = "";
             // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(511, 27);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(88, 23);
+            this.button1.TabIndex = 9;
+            this.button1.Text = "Report";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1280, 809);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.rtbContact);
             this.Controls.Add(this.btnAddEvent);
             this.Controls.Add(this.dgvEvents);
@@ -169,6 +182,7 @@
         private System.Windows.Forms.DataGridView dgvEvents;
         private System.Windows.Forms.Button btnAddEvent;
         private System.Windows.Forms.RichTextBox rtbContact;
+        private System.Windows.Forms.Button button1;
     }
 }
 

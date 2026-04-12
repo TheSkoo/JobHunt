@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Net;
 using System.Text;
@@ -115,6 +116,35 @@ namespace JobHunt
             return result;
         }
 
+        public List<ReportItem> GetHistory()
+        {
+            var result = new List<ReportItem>();
+            SqlConnection conn = new SqlConnection(connectionString);
+            conn.Open();
+            SqlCommand cmd = conn.CreateCommand();
+            cmd.CommandType = CommandType.Text;
+            cmd.CommandText =
+                "select [TimeStamp], [Status], [Description], [Contact], [JobTitle] "
+                + "from[Events] E inner join[Contacts] C ON E.ContactId = C.[PkID] "
+                + "order by[TimeStamp], [Contact]";
+            using (SqlDataReader rdr = cmd.ExecuteReader())
+            {
+                while (rdr.Read())
+                {
+                    result.Add(new ReportItem()
+                    {
+                        TimeStamp = rdr.GetDateTime(0),
+                        Status = rdr.GetString(1),
+                        Description = rdr.GetString(2),
+                        Contact = rdr.GetString(3),
+                        JobTitle = rdr.GetString(4)
+                    });
+                }
+            }
+            conn.Close();
+            return result;
+        }
+
         public void InsertEvent(int contactId, DateTime timeStamp, string description, bool declined)
         {
             SqlConnection conn = new SqlConnection(connectionString);
@@ -126,7 +156,7 @@ namespace JobHunt
                 + "VALUES("
                 + contactId.ToString() + ", "
                 + "'" + timeStamp.ToString("d") + "', "
-                + "'" + description + "')";
+                + "'" + EscapeSinleQuote(description) + "')";
             cmd.ExecuteNonQuery();
 
             if (declined)

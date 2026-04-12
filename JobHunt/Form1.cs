@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -39,6 +40,8 @@ namespace JobHunt
         {
             var addContact = new frmAddContact(contacts);
             addContact.ShowDialog();
+            BindingList<Contact> bl = new BindingList<Contact>(contacts);
+            dgvContacts.DataSource = bl;
         }
 
         private void dgvContatcs_RowEnter(object sender, DataGridViewCellEventArgs e)
@@ -60,6 +63,34 @@ namespace JobHunt
         private void btnAddEvent_Click(object sender, EventArgs e)
         {
             var ae = new frmAddEvent(currentContactId);
+            ae.ShowDialog();
+            var events = dl.GetEvents(currentContactId);
+            BindingList<Event> ev = new BindingList<Event>(events);
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            dgvContacts.ClearSelection();
+            var crit = tbSearch.Text;
+            var firstRowFound = false;
+            for (int i = 0; i < dgvContacts.Rows.Count; i++)
+            {
+                var dgvr = dgvContacts.Rows[i];
+                if (dgvr.Cells[1].Value.ToString().IndexOf(crit, StringComparison.OrdinalIgnoreCase) != -1)
+                {
+                    if (!firstRowFound)
+                    {
+                        firstRowFound = true;
+                        dgvContacts.FirstDisplayedScrollingRowIndex = i;
+                    }
+                    dgvr.Selected = true;
+                }
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            var ae = new frnReport();
             ae.ShowDialog();
         }
     }
