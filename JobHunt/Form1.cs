@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -72,26 +73,28 @@ namespace JobHunt
         {
             dgvContacts.ClearSelection();
             var crit = tbSearch.Text;
-            var firstRowFound = false;
-            for (int i = 0; i < dgvContacts.Rows.Count; i++)
-            {
-                var dgvr = dgvContacts.Rows[i];
-                if (dgvr.Cells[1].Value.ToString().IndexOf(crit, StringComparison.OrdinalIgnoreCase) != -1)
-                {
-                    if (!firstRowFound)
-                    {
-                        firstRowFound = true;
-                        dgvContacts.FirstDisplayedScrollingRowIndex = i;
-                    }
-                    dgvr.Selected = true;
-                }
-            }
+            var subset = contacts
+                .Where(s =>
+                    (s.Name?.IndexOf(crit, StringComparison.OrdinalIgnoreCase) >= 0)
+                    || (s.Events != null && s.Events.Any(ev => ev.Description?.IndexOf(crit, StringComparison.OrdinalIgnoreCase) >= 0))
+                )
+                .ToList();
+
+            BindingList<Contact> bl = new BindingList<Contact>(subset);
+            dgvContacts.DataSource = bl;
         }
 
+        private void btnSearchClear_Click(object sender, EventArgs e)
+        {
+            tbSearch.Text = string.Empty;
+            BindingList<Contact> bl = new BindingList<Contact>(contacts);
+            dgvContacts.DataSource = bl;
+        }
         private void button1_Click(object sender, EventArgs e)
         {
             var ae = new frnReport();
             ae.ShowDialog();
         }
+
     }
 }

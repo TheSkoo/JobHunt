@@ -38,6 +38,7 @@
             this.btnAddEvent = new System.Windows.Forms.Button();
             this.rtbContact = new System.Windows.Forms.RichTextBox();
             this.button1 = new System.Windows.Forms.Button();
+            this.btnSearchClear = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvContacts)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEvents)).BeginInit();
             this.SuspendLayout();
@@ -138,7 +139,7 @@
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(511, 27);
+            this.button1.Location = new System.Drawing.Point(964, 24);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(88, 23);
             this.button1.TabIndex = 9;
@@ -146,11 +147,22 @@
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
+            // btnSearchClear
+            // 
+            this.btnSearchClear.Location = new System.Drawing.Point(492, 24);
+            this.btnSearchClear.Name = "btnSearchClear";
+            this.btnSearchClear.Size = new System.Drawing.Size(113, 23);
+            this.btnSearchClear.TabIndex = 10;
+            this.btnSearchClear.Text = "Search Clear";
+            this.btnSearchClear.UseVisualStyleBackColor = true;
+            this.btnSearchClear.Click += new System.EventHandler(this.btnSearchClear_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1280, 809);
+            this.Controls.Add(this.btnSearchClear);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.rtbContact);
             this.Controls.Add(this.btnAddEvent);
@@ -183,6 +195,7 @@
         private System.Windows.Forms.Button btnAddEvent;
         private System.Windows.Forms.RichTextBox rtbContact;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnSearchClear;
     }
 }
 
