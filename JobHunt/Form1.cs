@@ -82,6 +82,21 @@ namespace JobHunt
 
             BindingList<Contact> bl = new BindingList<Contact>(subset);
             dgvContacts.DataSource = bl;
+            if (subset.Count > 0)
+            {
+                var events = dl.GetEvents(subset.First().PkId);
+                BindingList<Event> ev = new BindingList<Event>(events);
+                dgvEvents.DataSource = ev;
+                dgvEvents.Columns[0].Visible = false;
+                dgvEvents.Columns[1].Visible = false;
+                dgvEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+                rtbContact.Text = contacts.Where(c => c.PkId == currentContactId).First().Name;
+            }
+            else
+            {
+                dgvEvents.DataSource = null;
+                rtbContact.Text = string.Empty;
+            }
         }
 
         private void btnSearchClear_Click(object sender, EventArgs e)
