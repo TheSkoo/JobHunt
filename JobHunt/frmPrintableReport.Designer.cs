@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.rtb = new System.Windows.Forms.RichTextBox();
+            this.btnIDES = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // rtb
@@ -42,11 +43,22 @@
             this.rtb.TabIndex = 0;
             this.rtb.Text = "";
             // 
+            // btnIDES
+            // 
+            this.btnIDES.Location = new System.Drawing.Point(13, 13);
+            this.btnIDES.Name = "btnIDES";
+            this.btnIDES.Size = new System.Drawing.Size(109, 23);
+            this.btnIDES.TabIndex = 1;
+            this.btnIDES.Text = "IDES Format";
+            this.btnIDES.UseVisualStyleBackColor = true;
+            this.btnIDES.Click += new System.EventHandler(this.btnIDES_Click);
+            // 
             // frmPrintableReport
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1278, 806);
+            this.Controls.Add(this.btnIDES);
             this.Controls.Add(this.rtb);
             this.Name = "frmPrintableReport";
             this.Text = "frmPrintableReport";
@@ -58,5 +70,6 @@
         #endregion
 
         private System.Windows.Forms.RichTextBox rtb;
+        private System.Windows.Forms.Button btnIDES;
     }
 }
