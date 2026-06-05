@@ -42,5 +42,30 @@ namespace JobHunt
 
             rtb.Text = sb.ToString();
         }
+
+        private void btnIDES_Click(object sender, EventArgs e)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            DateTime StartOfWeek = new DateTime(2026, 2, 8);
+            DateTime EndOfWeek = StartOfWeek.AddDays(14);
+            while (StartOfWeek <= DateTime.Now.Date)
+            {
+                sb.Append(StartOfWeek.ToString("M") + " to " + EndOfWeek.ToString("M"));
+                sb.Append(Environment.NewLine);
+
+                var items = history.Where(i => i.TimeStamp.Date >= StartOfWeek && i.TimeStamp.Date < EndOfWeek);
+                foreach (ReportItem item in items)
+                {
+                    sb.Append(item.Status + ", " + item.Description + ", " + item.Contact + ", " + item.JobTitle);
+                    sb.Append(Environment.NewLine);
+                }
+                sb.Append(Environment.NewLine);
+                StartOfWeek = StartOfWeek.AddDays(14);
+                EndOfWeek = StartOfWeek.AddDays(14);
+            }
+            rtb.Text = sb.ToString();
+
+        }
     }
 }
