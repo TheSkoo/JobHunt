@@ -111,5 +111,17 @@ namespace JobHunt
             ae.ShowDialog();
         }
 
+        private void tbSearch_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                // Execute your search logic
+                btnSearch_Click(this, EventArgs.Empty);
+
+                // Optional: Suppress the default Windows "ding" alert sound
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+            }
+        }
     }
 }
