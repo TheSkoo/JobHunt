@@ -67,6 +67,11 @@ namespace JobHunt
             ae.ShowDialog();
             var events = dl.GetEvents(currentContactId);
             BindingList<Event> ev = new BindingList<Event>(events);
+            dgvEvents.DataSource = ev;
+            dgvEvents.Columns[0].Visible = false;
+            dgvEvents.Columns[1].Visible = false;
+            dgvEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            rtbContact.Text = contacts.Where(c => c.PkId == currentContactId).First().Name;
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
